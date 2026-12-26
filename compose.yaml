@@ -2,7 +2,7 @@ name: runa
 
 services:
   db:
-    image: postgres:18-alpine
+    image: postgres:18-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
     environment:
       POSTGRES_DB: ${DB_NAME:-runa}
       POSTGRES_USER: ${DB_USER:-postgres}
@@ -18,7 +18,7 @@ services:
     #   - "${DB_PORT:-5432}:5432"
 
   auth-db:
-    image: postgres:18-alpine
+    image: postgres:18-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
     environment:
       POSTGRES_DB: ${AUTH_DB_NAME:-auth}
       POSTGRES_USER: ${DB_USER:-postgres}
@@ -166,7 +166,7 @@ services:
     restart: "no"
 
   caddy:
-    image: caddy:2-alpine
+    image: caddy:2-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
     ports:
       - "${APP_PORT_MAP:-80:80}"
       - "${AUTH_PORT:-3001}:3001"
